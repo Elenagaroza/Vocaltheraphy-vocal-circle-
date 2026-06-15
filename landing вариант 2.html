@@ -1,0 +1,1001 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Лена Гароза · Вокалотерапия & Женские круги</title>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;1,400&family=Inter:wght@300;400;500&display=swap" rel="stylesheet" />
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --terra:   #7A3D2A;
+      --sand:    #E8D5B8;
+      --sky:    #F0E8D8;
+      --blush:  #F5E0D0;
+      --rose:   #C97A6A;
+      --peach:  #F0C4A8;
+      --cream:  #FBF6EF;
+      --gold:   #D4A855;
+      --text:   #2E2018;
+      --muted:  #8A7060;
+    }
+
+    html { scroll-behavior: smooth; }
+    body { font-family: 'Inter', sans-serif; background: var(--cream); color: var(--text); line-height: 1.7; }
+
+    /* ── NAV ── */
+    nav {
+      position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+      display: flex; justify-content: space-between; align-items: center;
+      padding: 1rem 5%;
+      background: rgba(251,246,239,0.94);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid rgba(201,122,106,0.15);
+    }
+    .nav-logo { font-family:'Playfair Display',serif; font-size:1.05rem; color:var(--terra); }
+    .nav-links { display:flex; gap:1.5rem; align-items:center; }
+    .nav-links a { font-size:0.85rem; color:var(--muted); text-decoration:none; transition:color 0.2s; }
+    .nav-links a:hover { color:var(--terra); }
+    .nav-cta {
+      background:var(--rose); color:#fff; padding:0.5rem 1.3rem;
+      border-radius:50px; font-size:0.85rem; font-weight:500;
+      text-decoration:none; transition:background 0.2s, transform 0.15s;
+    }
+    .nav-cta:hover { background:var(--terra); transform:translateY(-1px); }
+    @media(max-width:600px){ .nav-links a:not(.nav-cta){display:none;} }
+
+    /* ── HERO ── */
+    .hero {
+      min-height: 100svh;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      align-items: center;
+      gap: 0;
+      padding-top: 70px;
+      overflow: hidden;
+    }
+    .hero-text {
+      padding: 5% 6% 5% 7%;
+      display: flex; flex-direction: column; justify-content: center;
+    }
+    .hero-eyebrow {
+      font-size: 0.75rem; letter-spacing: 0.2em; text-transform: uppercase;
+      color: var(--rose); font-weight: 500; margin-bottom: 1.3rem;
+    }
+    .hero h1 {
+      font-family:'Playfair Display',serif;
+      font-size: clamp(2.2rem,4.5vw,3.8rem);
+      color: var(--terra); line-height: 1.15; margin-bottom: 1.4rem;
+    }
+    .hero h1 em { font-style:italic; color:var(--rose); }
+    .hero-quote {
+      font-family:'Playfair Display',serif; font-style:italic;
+      font-size: clamp(1rem,1.8vw,1.2rem);
+      color: var(--muted); line-height: 1.65; margin-bottom: 2rem;
+      border-left: 3px solid var(--peach); padding-left: 1.2rem;
+    }
+    .hero-btns { display:flex; gap:1rem; flex-wrap:wrap; }
+    .btn-primary {
+      background:var(--rose); color:#fff;
+      padding:0.85rem 2rem; border-radius:50px; font-weight:500; font-size:0.95rem;
+      text-decoration:none; transition:background 0.25s, transform 0.15s, box-shadow 0.25s;
+      box-shadow:0 4px 18px rgba(201,122,106,0.35);
+    }
+    .btn-primary:hover { background:var(--terra); transform:translateY(-2px); }
+    .btn-outline {
+      border:1.5px solid var(--terra); color:var(--terra);
+      padding:0.85rem 2rem; border-radius:50px; font-size:0.95rem;
+      text-decoration:none; transition:background 0.2s, color 0.2s;
+    }
+    .btn-outline:hover { background:var(--terra); color:#fff; }
+
+    .hero-image {
+      height: 100svh; position:relative; overflow:hidden;
+    }
+    .hero-image img {
+      width:100%; height:100%; object-fit:cover; object-position:center top;
+      display:block;
+    }
+    .hero-image::after {
+      content:''; position:absolute; inset:0;
+      background: linear-gradient(to right, var(--cream) 0%, transparent 25%),
+                  linear-gradient(to top, rgba(122,61,42,0.35) 0%, transparent 40%);
+    }
+
+    /* waves */
+    .waves-wrap {
+      margin-top: 2.5rem; display:flex; align-items:center; gap:5px; height:40px;
+    }
+    .wave-bar {
+      width:4px; background:var(--gold); border-radius:4px;
+      animation:pulse 1.4s ease-in-out infinite; opacity:0.7;
+    }
+    .wave-bar:nth-child(1){height:12px;animation-delay:0s}
+    .wave-bar:nth-child(2){height:24px;animation-delay:.1s}
+    .wave-bar:nth-child(3){height:36px;animation-delay:.2s}
+    .wave-bar:nth-child(4){height:40px;animation-delay:.3s}
+    .wave-bar:nth-child(5){height:30px;animation-delay:.4s}
+    .wave-bar:nth-child(6){height:40px;animation-delay:.5s}
+    .wave-bar:nth-child(7){height:34px;animation-delay:.4s}
+    .wave-bar:nth-child(8){height:26px;animation-delay:.3s}
+    .wave-bar:nth-child(9){height:38px;animation-delay:.2s}
+    .wave-bar:nth-child(10){height:20px;animation-delay:.1s}
+    .wave-bar:nth-child(11){height:10px;animation-delay:0s}
+    @keyframes pulse {
+      0%,100%{transform:scaleY(.35);opacity:.4}
+      50%{transform:scaleY(1);opacity:.9}
+    }
+
+    @media(max-width:768px){
+      .hero { grid-template-columns:1fr; min-height:auto; }
+      .hero-image { height:55vw; min-height:260px; }
+      .hero-image::after { background: linear-gradient(to top, var(--cream) 0%, transparent 35%); }
+      .hero-text { padding: 2rem 6% 3rem; order:2; }
+      .hero-image { order:1; }
+    }
+
+    /* ── SECTION BASE ── */
+    section { padding: 5.5rem 5%; }
+    .section-label { font-size:0.75rem; letter-spacing:0.2em; text-transform:uppercase; color:var(--rose); font-weight:500; margin-bottom:0.8rem; }
+    .section-title { font-family:'Playfair Display',serif; font-size:clamp(1.8rem,4vw,2.7rem); color:var(--terra); line-height:1.2; margin-bottom:1.2rem; }
+    .section-lead { color:var(--muted); max-width:580px; font-size:1.02rem; }
+
+    /* ── PHILOSOPHY STRIP ── */
+    .philosophy {
+      background: linear-gradient(135deg, #5A2A1A, #8A4A32);
+      padding: 4rem 5%;
+      text-align: center;
+    }
+    .philosophy blockquote {
+      font-family:'Playfair Display',serif; font-style:italic;
+      font-size: clamp(1.2rem,3vw,2rem);
+      color:#fff; max-width:780px; margin:0 auto; line-height:1.5;
+    }
+    .philosophy cite {
+      display:block; margin-top:1.2rem; font-style:normal;
+      font-size:0.82rem; letter-spacing:0.12em; color:var(--peach);
+      text-transform:uppercase;
+    }
+
+    /* ── ABOUT ── */
+    .about-grid {
+      display:grid; grid-template-columns:1fr 1fr; gap:5rem; align-items:center;
+      max-width:1100px; margin:0 auto;
+    }
+    .about-photo-wrap { position:relative; }
+    .about-photo {
+      width:100%; aspect-ratio:3/4; object-fit:cover; object-position:top;
+      border-radius:24px; display:block;
+      box-shadow: 0 12px 40px rgba(122,61,42,0.18);
+    }
+    .about-badge {
+      position:absolute; bottom:-1rem; right:-1.5rem;
+      background:var(--gold); color:#fff;
+      border-radius:16px; padding:1rem 1.3rem;
+      font-size:0.82rem; font-weight:500; line-height:1.4;
+      box-shadow:0 6px 20px rgba(212,165,90,0.45);
+      text-align:center;
+    }
+    .about-badge strong { display:block; font-size:1.3rem; font-family:'Playfair Display',serif; font-style:italic; }
+
+    .about-text { }
+    .about-text p { color:var(--muted); margin-bottom:1rem; font-size:1rem; }
+    .about-text p strong { color:var(--terra); font-weight:600; }
+
+    /* creds */
+    .creds-strip {
+      display:flex; flex-wrap:wrap; gap:0.9rem; margin-top:3.5rem;
+      max-width:1100px; margin-left:auto; margin-right:auto;
+    }
+    .cred-item {
+      background:#fff; border:1px solid rgba(201,122,106,0.18);
+      border-radius:14px; padding:1.1rem 1.4rem;
+      text-align:center; flex:1 1 160px; max-width:200px;
+      box-shadow:0 2px 12px rgba(122,61,42,0.05);
+      transition:transform 0.2s, box-shadow 0.2s;
+    }
+    .cred-item:hover { transform:translateY(-3px); box-shadow:0 6px 20px rgba(122,61,42,0.1); }
+    .cred-icon { font-size:1.7rem; display:block; margin-bottom:0.45rem; }
+    .cred-item strong { display:block; font-size:0.85rem; color:var(--terra); font-weight:600; margin-bottom:0.3rem; }
+    .cred-item p { font-size:0.76rem; color:var(--muted); line-height:1.45; }
+
+    @media(max-width:768px){
+      .about-grid { grid-template-columns:1fr; gap:2.5rem; }
+      .about-badge { bottom:-0.5rem; right:0; }
+      .creds-strip { justify-content:center; }
+    }
+
+    /* ── SERVICES ── */
+    .services { background:var(--terra); }
+    .services .section-label { color:var(--peach); }
+    .services .section-title { color:#fff; }
+    .services .section-lead { color:rgba(255,255,255,0.65); }
+    .services-cards {
+      display:grid; grid-template-columns:repeat(auto-fit,minmax(280px,1fr));
+      gap:1.5rem; margin-top:3rem; max-width:900px;
+    }
+    .service-card {
+      background:rgba(255,255,255,0.07);
+      border:1px solid rgba(255,255,255,0.12);
+      border-radius:20px; padding:2rem;
+      transition:background 0.25s, transform 0.2s;
+    }
+    .service-card:hover { background:rgba(255,255,255,0.13); transform:translateY(-3px); }
+    .service-emoji { font-size:2rem; margin-bottom:0.9rem; }
+    .service-card h3 { font-family:'Playfair Display',serif; font-size:1.2rem; color:#fff; margin-bottom:0.6rem; }
+    .service-card p { color:rgba(255,255,255,0.68); font-size:0.91rem; line-height:1.65; }
+    .service-tag { display:inline-block; margin-top:1.1rem; background:rgba(240,184,160,0.18); color:var(--peach); border-radius:50px; padding:0.28rem 0.85rem; font-size:0.76rem; letter-spacing:0.07em; }
+
+    /* ── GALLERY SECTION ── */
+    .gallery-section { background:#F2EDE6; padding:5rem 5%; }
+    .gallery-grid {
+      display:grid;
+      grid-template-columns: 1fr 1fr 1fr;
+      grid-template-rows: 280px 280px;
+      gap: 12px;
+      margin-top: 2.5rem;
+      max-width: 1100px;
+      border-radius: 20px;
+      overflow: hidden;
+    }
+    .gallery-grid img { width:100%; height:100%; object-fit:cover; display:block; transition:transform 0.4s; }
+    .gallery-grid img:hover { transform:scale(1.04); }
+    .g-tall { grid-row: span 2; }
+    .gallery-wrap { overflow:hidden; }
+    .gallery-wrap.g-tall { grid-row: span 2; }
+
+    @media(max-width:700px){
+      .gallery-grid { grid-template-columns:1fr 1fr; grid-template-rows:auto; }
+      .gallery-wrap.g-tall { grid-row:span 1; }
+    }
+
+    /* ── WHAT AWAITS ── */
+    .awaits-inner { max-width:1000px; margin:0 auto; display:grid; grid-template-columns:1fr 1fr; gap:4rem; align-items:start; }
+    .awaits-list { list-style:none; margin-top:2rem; display:flex; flex-direction:column; gap:1.1rem; }
+    .awaits-list li { display:flex; gap:1rem; align-items:flex-start; }
+    .awaits-dot { width:30px; height:30px; border-radius:50%; background:linear-gradient(135deg,var(--sand),var(--rose)); flex-shrink:0; display:flex; align-items:center; justify-content:center; font-size:0.8rem; color:#fff; margin-top:0.15rem; }
+    .awaits-list li p { font-size:0.96rem; color:var(--text); }
+    .awaits-list li strong { display:block; font-weight:500; margin-bottom:0.12rem; }
+    .quote-block { background:linear-gradient(135deg,rgba(201,122,106,0.1),rgba(212,165,90,0.1)); border-left:3px solid var(--rose); border-radius:0 16px 16px 0; padding:1.8rem 1.6rem; margin-top:1.2rem; }
+    .quote-block blockquote { font-family:'Playfair Display',serif; font-style:italic; font-size:1.1rem; color:var(--terra); line-height:1.6; }
+    .quote-block cite { display:block; margin-top:0.9rem; font-size:0.8rem; color:var(--muted); font-style:normal; }
+    @media(max-width:768px){ .awaits-inner { grid-template-columns:1fr; gap:2.5rem; } }
+
+    /* ── SOCIALS ── */
+    .socials-section { background: linear-gradient(135deg, #5A2A1A, #8A4A32); padding:4rem 5%; }
+    .socials-section .section-label { color:var(--peach); }
+    .socials-section .section-title { color:#fff; }
+    .social-links { display:flex; gap:1rem; flex-wrap:wrap; margin-top:2rem; }
+    .social-btn {
+      display:inline-flex; align-items:center; gap:0.6rem;
+      background:rgba(255,255,255,0.1); color:#fff;
+      border:1px solid rgba(255,255,255,0.2);
+      padding:0.8rem 1.6rem; border-radius:50px;
+      text-decoration:none; font-size:0.9rem; font-weight:500;
+      transition:background 0.2s, transform 0.15s;
+    }
+    .social-btn:hover { background:rgba(255,255,255,0.2); transform:translateY(-2px); }
+    .social-btn .icon { font-size:1.1rem; }
+
+    /* ── CTA ── */
+    .cta-banner {
+      background: linear-gradient(135deg, #4A2010 0%, #7A3D2A 50%, #A85A42 100%);
+      text-align:center; padding:5.5rem 5%;
+    }
+    .cta-banner .section-label { color:var(--peach); }
+    .cta-banner h2 { font-family:'Playfair Display',serif; font-size:clamp(1.8rem,4vw,3rem); color:#fff; margin-bottom:1rem; line-height:1.2; }
+    .cta-banner p { color:rgba(255,255,255,0.7); max-width:460px; margin:0 auto 2.5rem; }
+    .cta-banner .btn-primary { background:var(--gold); box-shadow:0 4px 20px rgba(212,165,90,0.5); }
+    .cta-banner .btn-primary:hover { background:#B8923E; }
+    .cta-sub { margin-top:1rem; font-size:0.82rem; color:rgba(255,255,255,0.45); }
+    .cta-sub a { color:var(--peach); text-decoration:none; }
+
+    /* ── FOOTER ── */
+    footer { text-align:center; padding:2.5rem 5%; background:var(--cream); color:var(--muted); font-size:0.82rem; border-top:1px solid rgba(201,122,106,0.15); }
+    footer a { color:var(--rose); text-decoration:none; }
+
+    /* ── FUNNEL ── */
+    .funnel-section { background: #F8F0E8; padding: 5.5rem 5%; }
+    .funnel-inner { max-width: 820px; margin: 0 auto; display: flex; flex-direction: column; gap: 2.5rem; }
+    .funnel-problem {
+      background: #F5EAE0; border-radius: 24px; padding: 3rem 2.5rem;
+      text-align: center; position: relative;
+    }
+    .funnel-tape { display: none; }
+    .funnel-big { font-size: clamp(1.3rem,3vw,1.8rem); font-weight: 600; color: var(--text); line-height: 1.3; margin-bottom: 1rem; }
+    .funnel-question { font-size: clamp(1.1rem,2.5vw,1.5rem); font-weight: 700; color: var(--rose); }
+
+    .funnel-truth {
+      background: #fff; border-radius: 20px; padding: 2.2rem 2.5rem;
+      box-shadow: 0 4px 20px rgba(122,61,42,0.07);
+    }
+    .funnel-truth-label { font-size: 1.1rem; font-weight: 700; color: var(--rose); margin-bottom: 0.6rem; }
+    .funnel-truth p { color: var(--text); font-size: 1rem; margin-bottom: 0.7rem; }
+
+    .funnel-answer {
+      background: #fff; border-radius: 20px; padding: 2.2rem 2.5rem;
+      box-shadow: 0 4px 20px rgba(122,61,42,0.07);
+    }
+    .funnel-answer p { color: var(--text); font-size: 1rem; margin-bottom: 0.8rem; }
+    .funnel-highlight { color: var(--terra); font-weight: 700; font-size: 1.05rem; }
+    .funnel-highlight-orange { color: var(--rose); font-weight: 700; font-size: 1.1rem; text-transform: uppercase; letter-spacing: 0.04em; }
+
+    /* ── PRICING ── */
+    .pricing-section { background: var(--cream); padding: 5.5rem 5%; }
+    .pricing-cards {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 1.5rem;
+      margin-top: 3rem;
+      max-width: 1050px;
+    }
+    .pricing-card {
+      background: #fff;
+      border: 1.5px solid rgba(201,122,106,0.18);
+      border-radius: 24px;
+      padding: 2rem 1.8rem 1.8rem;
+      display: flex; flex-direction: column;
+      position: relative;
+      box-shadow: 0 4px 20px rgba(122,61,42,0.06);
+      transition: transform 0.2s, box-shadow 0.2s;
+    }
+    .pricing-card:hover { transform: translateY(-4px); box-shadow: 0 10px 32px rgba(122,61,42,0.12); }
+    .pricing-card--featured {
+      border-color: var(--sand);
+      background: linear-gradient(160deg, #fff 60%, rgba(240,184,160,0.12) 100%);
+    }
+    .pricing-badge {
+      position: absolute; top: -12px; left: 50%; transform: translateX(-50%);
+      background: var(--rose); color: #fff;
+      border-radius: 50px; padding: 0.25rem 1rem;
+      font-size: 0.75rem; font-weight: 600; letter-spacing: 0.08em;
+      white-space: nowrap;
+    }
+    .pricing-emoji { font-size: 2rem; margin-bottom: 0.7rem; }
+    .pricing-tag { font-size: 0.75rem; letter-spacing: 0.12em; text-transform: uppercase; color: var(--rose); font-weight: 500; margin-bottom: 0.7rem; }
+    .pricing-card h3 { font-family: 'Playfair Display', serif; font-size: 1.25rem; color: var(--terra); margin-bottom: 0.8rem; line-height: 1.25; }
+    .pricing-card p { color: var(--muted); font-size: 0.9rem; line-height: 1.6; flex: 1; }
+    .pricing-price { margin: 1.4rem 0 1.2rem; display: flex; align-items: baseline; gap: 0.5rem; }
+    .price-main { font-family: 'Playfair Display', serif; font-size: 2rem; color: var(--terra); font-weight: 600; }
+    .price-alt { font-size: 0.9rem; color: var(--muted); }
+    .pricing-btn {
+      display: block; text-align: center;
+      background: var(--rose); color: #fff;
+      border-radius: 50px; padding: 0.75rem 1.5rem;
+      font-weight: 500; font-size: 0.9rem; text-decoration: none;
+      transition: background 0.2s, transform 0.15s;
+    }
+    .pricing-btn:hover { background: var(--terra); transform: translateY(-1px); }
+    .pricing-card--featured .pricing-btn { background: var(--terra); }
+    .pricing-card--featured .pricing-btn:hover { background: var(--rose); }
+
+    /* ── REVEAL ── */
+    .reveal { opacity:0; transform:translateY(22px); transition:opacity 0.65s ease, transform 0.65s ease; }
+    .reveal.visible { opacity:1; transform:none; }
+    @media(prefers-reduced-motion:reduce){ .wave-bar{animation:none} .reveal{opacity:1;transform:none;transition:none} }
+
+    /* ── SCIENCE ── */
+    .science-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 1.2rem;
+      margin-bottom: 2.5rem;
+    }
+    .science-card {
+      background: #fff;
+      border: 1px solid rgba(212,168,85,0.2);
+      border-radius: 18px;
+      padding: 1.6rem 1.4rem;
+      box-shadow: 0 2px 14px rgba(122,61,42,0.06);
+      transition: transform 0.2s, box-shadow 0.2s;
+    }
+    .science-card:hover { transform: translateY(-3px); box-shadow: 0 6px 22px rgba(122,61,42,0.1); }
+    .science-icon { font-size: 1.8rem; margin-bottom: 0.7rem; }
+    .science-card h3 { font-family: 'Playfair Display', serif; font-size: 1.05rem; color: var(--terra); margin-bottom: 0.5rem; }
+    .science-card p { font-size: 0.88rem; color: var(--muted); line-height: 1.6; }
+    .science-closing {
+      background: linear-gradient(135deg, rgba(212,168,85,0.12), rgba(240,196,168,0.18));
+      border-radius: 18px;
+      padding: 1.8rem 2rem;
+      border-left: 3px solid var(--gold);
+    }
+    .science-closing p {
+      font-family: 'Playfair Display', serif;
+      font-style: italic;
+      font-size: 1.1rem;
+      color: var(--terra);
+      line-height: 1.65;
+    }
+
+
+    /* ── CONTACT FORM ── */
+    .contact-form {
+      max-width: 480px;
+      margin: 0 auto;
+      display: flex;
+      flex-direction: column;
+      gap: 0.9rem;
+    }
+    .form-row { width: 100%; }
+    .form-input {
+      width: 100%;
+      padding: 0.9rem 1.2rem;
+      border: 1.5px solid rgba(255,255,255,0.25);
+      border-radius: 50px;
+      background: rgba(255,255,255,0.12);
+      color: #fff;
+      font-family: 'Inter', sans-serif;
+      font-size: 0.95rem;
+      outline: none;
+      transition: border-color 0.2s, background 0.2s;
+    }
+    .form-input::placeholder { color: rgba(255,255,255,0.55); }
+    .form-input:focus { border-color: var(--gold); background: rgba(255,255,255,0.18); }
+    .form-select { cursor: pointer; appearance: none; }
+    .form-select option { background: #4A2010; color: #fff; }
+    .form-submit {
+      margin-top: 0.4rem;
+      cursor: pointer;
+      border: none;
+      font-family: 'Inter', sans-serif;
+      width: 100%;
+      font-size: 1rem;
+    }
+
+  </style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <div class="nav-logo">♪ Лена Гароза</div>
+  <div class="nav-links">
+    <a href="#about">Обо мне</a>
+    <a href="#services">Услуги</a>
+    <a href="#contact">Контакт</a>
+    <a href="https://t.me/LenaGaroza" target="_blank" class="nav-cta">Записаться</a>
+  </div>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-text">
+    <p class="hero-eyebrow">Вокалотерапия · Женские вокальные круги</p>
+    <h1>Твой голос —<br/>это путь<br/><em>домой, к себе</em></h1>
+    <div class="hero-quote">
+      «Я — проводник вашего голоса.<br/>Помогаю вам не бояться зазвучать.»
+    </div>
+    <div class="hero-btns">
+      <a href="https://t.me/Garoza_vocal" target="_blank" class="btn-primary">Узнать подробнее</a>
+      <button onclick="openQuiz()" class="btn-outline">Первый шаг</button>
+    </div>
+    <div class="waves-wrap" aria-hidden="true">
+      <div class="wave-bar"></div><div class="wave-bar"></div><div class="wave-bar"></div>
+      <div class="wave-bar"></div><div class="wave-bar"></div><div class="wave-bar"></div>
+      <div class="wave-bar"></div><div class="wave-bar"></div><div class="wave-bar"></div>
+      <div class="wave-bar"></div><div class="wave-bar"></div>
+    </div>
+  </div>
+  <div class="hero-image">
+    <img src="hero.jpeg" alt="Лена Гароза за роялем" />
+  </div>
+</section>
+
+<!-- PHILOSOPHY -->
+<div class="philosophy">
+  <blockquote>
+    «Голосовая свобода — это не про идеальное пение,<br/>а про смелость звучать.»
+  </blockquote>
+  <cite>— Лена Гароза</cite>
+</div>
+
+<!-- ABOUT -->
+<section id="about">
+  <div class="about-grid">
+    <div class="about-photo-wrap reveal">
+      <img src="portrait.jpeg" class="about-photo" alt="Портрет Лены Гарозы" />
+      <div class="about-badge">
+        ГИТИС<br/><strong>🎓</strong>факультет эстрады
+      </div>
+    </div>
+    <div class="reveal" style="transition-delay:0.15s">
+      <p class="section-label">Обо мне</p>
+      <h2 class="section-title">Опыт сцены, педагогики<br/>и терапии — в одном месте</h2>
+      <p>Я <strong>Лена Гароза</strong> — выпускница ГИТИСа (факультет эстрады, режиссёр эстрады и театра), экс-артистка <strong>Театра пародий Владимира Винокура</strong>.</p>
+      <p>В 2021 году записала романс <strong>«Тихая река»</strong> всемирно известного композитора <strong>Эдуарда Артемьева</strong> с оркестром кинематографии — он звучал в ротации на Радио России. Артемьев — автор музыки к «Сталкеру» и «Солярису» Тарковского, «Утомлённым солнцем» и «Рабе любви» Михалкова.</p>
+      <p>Более <strong>5 лет</strong> преподавала вокал взрослым, детям и подросткам в студиях и онлайн. Сейчас работаю только со взрослыми в формате <strong>мягкого старта</strong> — вокалотерапии и женских кругов. В 2025–2026 году завершила годовой курс музыкального терапевта.</p>
+    </div>
+  </div>
+
+  <div class="creds-strip reveal" style="transition-delay:0.25s; margin-top:3rem;">
+    <div class="cred-item">
+      <span class="cred-icon">🎓</span>
+      <strong>ГИТИС</strong>
+      <p>Режиссёр эстрады и театра</p>
+    </div>
+    <div class="cred-item">
+      <span class="cred-icon">🎭</span>
+      <strong>Театр Винокура</strong>
+      <p>Театр пародий В. Винокура</p>
+    </div>
+    <div class="cred-item">
+      <span class="cred-icon">🎼</span>
+      <strong>Э. Артемьев</strong>
+      <p>Романс «Тихая река»<br/>Радио России, 2021</p>
+    </div>
+    <div class="cred-item">
+      <span class="cred-icon">🕯️</span>
+      <strong>Муз. терапевт</strong>
+      <p>Годовой курс 2025–2026</p>
+    </div>
+    <div class="cred-item">
+      <span class="cred-icon">🎤</span>
+      <strong>Педагог вокала</strong>
+      <p>5+ лет · EVT · Совр. вокал</p>
+    </div>
+  </div>
+</section>
+
+<!-- FUNNEL -->
+<section id="services" class="funnel-section">
+  <div class="funnel-inner">
+    <div class="funnel-problem reveal">
+      <div class="funnel-tape">⬛</div>
+      <p class="funnel-big">Занимались с педагогом, прошли популярные вокальные курсы —</p>
+      <p class="funnel-question">но голос так и не зазвучал?</p>
+    </div>
+    <div class="funnel-truth reveal" style="transition-delay:0.15s">
+      <p class="funnel-truth-label">Правда в том,</p>
+      <p>что большинство педагогов заточены под тех, у кого база уже готова. Вам скажут «можно с нуля» — но разве хоть кто-то внятно объяснил, что делать на самом старте?</p>
+      <p class="funnel-highlight">Поэтому вы не продвинулись в вокале.</p>
+    </div>
+    <div class="funnel-answer reveal" style="transition-delay:0.2s">
+      <p>Я сама долгое время давала привычные распевки и занималась по схеме — но поняла:</p>
+      <p><strong>если вы только начали петь, занятия начинаются даже не с поиска опоры...</strong></p>
+      <p class="funnel-highlight-orange">а с «со-настройки» с самим собой.</p>
+      <p>Вот с этого и начинается бережное знакомство со своим голосом.</p>
+      <p style="margin-top:1rem">Вокал — это координация и настройка связи между телом, мозгом и голосом. Я предлагаю <strong>мягкий старт для начинающих</strong> — пока без песен, без типичных распевок.</p>
+      <p class="funnel-highlight">Идеально для тех, кто уже пробовал — и ничего не вышло.</p>
+    </div>
+  </div>
+</section>
+
+<!-- PRICING -->
+<section id="pricing" class="pricing-section">
+  <p class="section-label reveal">Форматы и стоимость</p>
+  <h2 class="section-title reveal">Как мы можем встретиться</h2>
+  <p class="section-lead reveal" style="transition-delay:0.1s">Три формата — выбери тот, что подходит тебе прямо сейчас.</p>
+
+  <div class="pricing-cards">
+    <div class="pricing-card reveal" style="transition-delay:0.1s">
+      <div class="pricing-emoji">🎙️</div>
+      <div class="pricing-tag">Онлайн · 55 минут</div>
+      <h3>Индивидуальная<br/>вокалотерапия</h3>
+      <p>Личная встреча один на один. Работаем с голосом, телом и внутренним состоянием. Без оценок, без сравнений, в твоём темпе. Это не урок пения — это терапия голосом.</p>
+      <div class="pricing-price">
+        <span class="price-main">2 500 ₽</span>
+        <span class="price-alt">/ 30 €</span>
+      </div>
+      <a href="#contact" class="pricing-btn">Записаться</a>
+    </div>
+
+    <div class="pricing-card pricing-card--featured reveal" style="transition-delay:0.2s">
+      <div class="pricing-badge">Популярно</div>
+      <div class="pricing-emoji">🌕</div>
+      <div class="pricing-tag">Очно · 2 часа</div>
+      <h3>Женский<br/>вокальный круг</h3>
+      <p>Групповое пространство, где женщины встречаются через звук и голос. Ритуал присутствия, где нет правильного и неправильного. В первой встрече уже происходит что-то важное.</p>
+      <div class="pricing-price">
+        <span class="price-main">2 000 ₽</span>
+        <span class="price-alt">/ 25 €</span>
+      </div>
+      <a href="#contact" class="pricing-btn">Записаться</a>
+    </div>
+
+    <div class="pricing-card reveal" style="transition-delay:0.3s">
+      <div class="pricing-emoji">💻</div>
+      <div class="pricing-tag">Онлайн в Zoom · 1,5 часа</div>
+      <h3>Женский вокальный<br/>круг онлайн</h3>
+      <p>Тот же формат женского вокального круга — через экран. Возможность участвовать из любой точки мира, из дома, в своём пространстве.</p>
+      <div class="pricing-price">
+        <span class="price-main">1 500 ₽</span>
+        <span class="price-alt">/ 18 €</span>
+      </div>
+      <a href="#contact" class="pricing-btn">Записаться</a>
+    </div>
+  </div>
+</section>
+
+<!-- GALLERY -->
+<section class="gallery-section">
+  <p class="section-label reveal">Живые встречи</p>
+  <h2 class="section-title reveal">Так выглядит пространство круга</h2>
+  <div class="gallery-grid reveal" style="transition-delay:0.1s">
+    <div class="gallery-wrap g-tall">
+      <img src="circle1.jpeg" alt="Вокальный круг" />
+    </div>
+    <div class="gallery-wrap">
+      <img src="movement1.jpeg" alt="Движение и голос" />
+    </div>
+    <div class="gallery-wrap">
+      <img src="circle2.jpeg" alt="Вокальный круг 2" />
+    </div>
+    <div class="gallery-wrap">
+      <img src="movement2.jpeg" alt="Практика" />
+    </div>
+    <div class="gallery-wrap">
+      <img src="singing.jpeg" alt="Пение" />
+    </div>
+  </div>
+</section>
+
+<!-- WHAT AWAITS -->
+<section id="awaits">
+  <div class="awaits-inner">
+    <div>
+      <p class="section-label reveal">Что тебя ждёт на круге</p>
+      <h2 class="section-title reveal">Пространство, где голос<br/>чувствует себя дома</h2>
+      <p style="color:var(--muted); font-size:0.9rem; margin-bottom:1rem;" class="reveal">Это ресурсная встреча — место, где можно выдохнуть, сбросить напряжение и прислушаться к себе не через мысли, а через голос и тело. <em>Опыт пения не нужен.</em></p>
+      <ul class="awaits-list">
+        <li class="reveal" style="transition-delay:0.1s">
+          <div class="awaits-dot">🔔</div>
+          <p><strong>Настройка «я внутри + я снаружи»</strong>под колокольчик Коши — мягкое вхождение в пространство.</p>
+        </li>
+        <li class="reveal" style="transition-delay:0.2s">
+          <div class="awaits-dot">🌬️</div>
+          <p><strong>Дыхательные практики</strong>Снятие напряжения + вокальная польза. Телесные практики: простукивания, самомассаж, баланс.</p>
+        </li>
+        <li class="reveal" style="transition-delay:0.3s">
+          <div class="awaits-dot">🥁</div>
+          <p><strong>Телесная перкуссия</strong>Музыка, голос и ритм тела. Снятие зажимов с челюстных и подъязычных мышц.</p>
+        </li>
+        <li class="reveal" style="transition-delay:0.4s">
+          <div class="awaits-dot">🎵</div>
+          <p><strong>Гудение и резонанс</strong>Поиск резонанса и мягкое расширение звучания. Песни вместе — от состояния, а не по нотам, с живым фоном из инструментов.</p>
+        </li>
+      </ul>
+    </div>
+    <div class="reveal" style="transition-delay:0.15s">
+      <p class="section-label">Отзывы участниц</p>
+      <h2 class="section-title" style="font-size:1.55rem">Они уже прошли этот путь</h2>
+      <div class="quote-block">
+        <blockquote>«Получила огромное количество тепла, какое-то внутреннее ощущение умиротворения. На эти два часа получилось переключиться и прислушаться к себе. Этого очень не хватает в повседневной жизни.»</blockquote>
+        <cite>— Лиза Белякова, вокальный круг</cite>
+      </div>
+      <div class="quote-block">
+        <blockquote>«Лена так мягко ведёт занятие, что начинаешь понимать свой голос. Впервые я это делаю не для того, чтобы выступить, а просто для СЕБЯ, для души. Это так непривычно, по-новому.»</blockquote>
+        <cite>— Ольга Калашникова, индивидуальные занятия</cite>
+      </div>
+      <div class="quote-block">
+        <blockquote>«Ты — потрясающий педагог. Я после занятия ещё раз пять пропевала песню с чувствованием голосовых связок, диафрагмы. Так интересно. Так радостно.»</blockquote>
+        <cite>— участница индивидуальной вокалотерапии</cite>
+      </div>
+      <div class="quote-block">
+        <blockquote>«Тепло, воздух, свобода, душевно, красота. Легко в теле. Ощущения как после медитации.»</blockquote>
+        <cite>— Оля и Евгения, вокальный круг</cite>
+      </div>
+    </div>
+  </div>
+</section>
+
+
+<!-- SCIENCE -->
+<section id="science" style="background:#FBF6EF; padding:5.5rem 5%;">
+  <div style="max-width:860px; margin:0 auto;">
+    <p class="section-label reveal">Научная основа</p>
+    <h2 class="section-title reveal">Почему вокальный круг — это не просто пение</h2>
+    <p class="section-lead reveal" style="transition-delay:0.1s; margin-bottom:2.5rem;">
+      У каждого этапа встречи есть научное подтверждение.
+    </p>
+
+    <div class="science-grid">
+      <div class="science-card reveal" style="transition-delay:0.1s">
+        <div class="science-icon">🌬️</div>
+        <h3>Дыхание и разминка</h3>
+        <p>Запускают блуждающий нерв, снижают уровень кортизола. Тело расслабляется уже в первые минуты.</p>
+      </div>
+      <div class="science-card reveal" style="transition-delay:0.2s">
+        <div class="science-icon">🎵</div>
+        <h3>Совместное пение</h3>
+        <p>Синхронизирует мозговые волны, повышает окситоцин и эндорфины. Уходит внутренний критик — приходит чувство единства.</p>
+      </div>
+      <div class="science-card reveal" style="transition-delay:0.3s">
+        <div class="science-icon">🤝</div>
+        <h3>Шеринг в кругу</h3>
+        <p>Активирует префронтальную кору, которая успокаивает центр страха. Проговаривание того, что внутри, снижает тревогу.</p>
+      </div>
+      <div class="science-card reveal" style="transition-delay:0.4s">
+        <div class="science-icon">🧠</div>
+        <h3>Регулярная практика</h3>
+        <p>Улучшает нейропластичность и защищает от выгорания.</p>
+      </div>
+    </div>
+
+    <div class="science-closing reveal" style="transition-delay:0.3s">
+      <p>Когда мы позволяем себе звучать своим голосом — мы возвращаем себе цельность. Из этого состояния рождается энергия на творчество, работу, любовь, материнство — да просто на жизнь.</p>
+    </div>
+  </div>
+</section>
+
+<!-- SOCIALS -->
+<section class="socials-section">
+  <p class="section-label reveal">Я здесь</p>
+  <h2 class="section-title reveal">Следи за мной и пиши напрямую</h2>
+  <div class="social-links reveal" style="transition-delay:0.1s">
+    <a href="https://www.instagram.com/garoza_vocal" target="_blank" class="social-btn">
+      <span class="icon">📸</span> Instagram @garoza_vocal
+    </a>
+    <a href="https://t.me/Garoza_vocal" target="_blank" class="social-btn">
+      <span class="icon">✈️</span> Telegram
+    </a>
+    <a href="https://vk.ru/club236520693" target="_blank" class="social-btn">
+      <span class="icon">💙</span> ВКонтакте
+    </a>
+    <a href="https://youtube.com/@garoza_vocal" target="_blank" class="social-btn">
+      <span class="icon">▶️</span> YouTube
+    </a>
+  </div>
+</section>
+
+<!-- CTA -->
+<section id="contact" class="cta-banner">
+  <p class="section-label reveal">Первый шаг</p>
+  <h2 class="reveal">Готова позволить<br/>голосу зазвучать?</h2>
+  <p class="reveal" style="transition-delay:0.1s">Заполни короткую форму — я свяжусь с тобой удобным для тебя способом.</p>
+
+  <form class="contact-form reveal" style="transition-delay:0.2s" onsubmit="handleSubmit(event)">
+    <div class="form-row">
+      <input type="text" name="name" placeholder="Твоё имя" required class="form-input" />
+    </div>
+    <div class="form-row">
+      <input type="text" name="contact" placeholder="Номер телефона и мессенджер (Telegram / WhatsApp) или ссылка на профиль" required class="form-input" />
+    </div>
+    <div class="form-row">
+      <select name="service" class="form-input form-select">
+        <option value="">Интересует... (необязательно)</option>
+        <option value="individual">Индивидуальная вокалотерапия</option>
+        <option value="circle_offline">Женский вокальный круг очно</option>
+        <option value="circle_online">Женский вокальный круг онлайн</option>
+        <option value="question">Просто хочу узнать подробнее</option>
+      </select>
+    </div>
+    <button type="submit" class="btn-primary form-submit">Отправить заявку</button>
+    <div id="form-success" style="display:none; margin-top:1rem; color:#D4A855; font-family:'Playfair Display',serif; font-style:italic; font-size:1rem;">
+      Спасибо! Лена свяжется с тобой скоро 🌸
+    </div>
+    <div id="form-error" style="display:none; margin-top:1rem; color:#E07A6A; font-size:0.9rem;">
+      Что-то пошло не так. Напишите напрямую: <a href="mailto:Elenakolentseva@yahoo.com" style="color:#D4A855;">Elenakolentseva@yahoo.com</a>
+    </div>
+  </form>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <p>© 2026 · Лена Гароза · Вокалотерапия & Женские вокальные круги 🌸</p>
+  <p style="margin-top:0.5rem">
+    <a href="https://www.instagram.com/garoza_vocal" target="_blank">Instagram</a> ·
+    <a href="https://t.me/Garoza_vocal" target="_blank">Telegram</a> ·
+    <a href="https://vk.ru/club236520693" target="_blank">ВКонтакте</a> ·
+    <a href="https://youtube.com/@garoza_vocal" target="_blank">YouTube</a>
+  </p>
+</footer>
+
+<script>
+  const els = document.querySelectorAll('.reveal');
+  const io = new IntersectionObserver(entries => {
+    entries.forEach(e => { if(e.isIntersecting){ e.target.classList.add('visible'); io.unobserve(e.target); } });
+  }, { threshold: 0.12 });
+  els.forEach(el => io.observe(el));
+</script>
+
+<script>
+async function handleSubmit(e) {
+  e.preventDefault();
+  const form = e.target;
+  const btn = form.querySelector('.form-submit');
+  const success = document.getElementById('form-success');
+  const error = document.getElementById('form-error');
+  
+  const name = form.name.value.trim();
+  const contact = form.contact.value.trim();
+  const service = form.service.value;
+  
+  const serviceNames = {
+    'individual': 'Индивидуальная вокалотерапия',
+    'circle_offline': 'Женский вокальный круг очно',
+    'circle_online': 'Женский вокальный круг онлайн',
+    'question': 'Узнать подробнее',
+    '': 'Не указано'
+  };
+
+  btn.textContent = 'Отправляю...';
+  btn.disabled = true;
+
+  // Use formsubmit.co - free, no backend needed, works everywhere
+  const formData = new FormData();
+  formData.append('name', name);
+  formData.append('contact', contact);
+  formData.append('service', serviceNames[service] || service);
+  formData.append('_subject', '🌸 Новая заявка с сайта — ' + name);
+  formData.append('_captcha', 'false');
+  formData.append('_next', 'false');
+
+  try {
+    const res = await fetch('https://formsubmit.co/ajax/Elenakolentseva@yahoo.com', {
+      method: 'POST',
+      body: formData,
+      headers: { 'Accept': 'application/json' }
+    });
+    const data = await res.json();
+    if (data.success === 'true' || data.success === true) {
+      success.style.display = 'block';
+      form.reset();
+    } else {
+      throw new Error('fail');
+    }
+  } catch(err) {
+    error.style.display = 'block';
+  } finally {
+    btn.textContent = 'Отправить заявку';
+    btn.disabled = false;
+  }
+}
+</script>
+
+
+<!-- QUIZ MODAL -->
+<div id="quiz-overlay" style="display:none; position:fixed; inset:0; z-index:1000; background:rgba(30,15,5,0.7); backdrop-filter:blur(6px); align-items:center; justify-content:center; padding:1rem;">
+  <div id="quiz-box" style="background:#FBF6EF; border-radius:28px; max-width:560px; width:100%; max-height:90vh; overflow-y:auto; padding:2.5rem 2rem; position:relative; box-shadow:0 20px 60px rgba(30,15,5,0.3);">
+    
+    <button onclick="closeQuiz()" style="position:absolute; top:1.2rem; right:1.4rem; background:none; border:none; font-size:1.5rem; cursor:pointer; color:#8A7060; line-height:1;">×</button>
+
+    <!-- Intro screen -->
+    <div id="quiz-intro">
+      <p style="font-size:0.75rem; letter-spacing:0.18em; text-transform:uppercase; color:#C97A6A; font-weight:500; margin-bottom:0.8rem;">Небольшой тест</p>
+      <h2 style="font-family:'Playfair Display',serif; font-size:1.7rem; color:#7A3D2A; line-height:1.2; margin-bottom:1rem;">Нужна ли вам сейчас вокалотерапия?</h2>
+      <p style="color:#8A7060; font-size:0.95rem; line-height:1.65; margin-bottom:1.8rem;">7 вопросов — отвечайте честно, без правильных и неправильных ответов. Просто прислушайтесь к себе.</p>
+      <button onclick="startQuiz()" style="background:#C97A6A; color:#fff; border:none; padding:0.85rem 2rem; border-radius:50px; font-size:0.95rem; font-weight:500; cursor:pointer; font-family:'Inter',sans-serif; transition:background 0.2s;">Начать →</button>
+    </div>
+
+    <!-- Questions -->
+    <div id="quiz-questions" style="display:none;">
+      <div style="margin-bottom:1.5rem;">
+        <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:0.5rem;">
+          <span id="q-label" style="font-size:0.75rem; letter-spacing:0.15em; text-transform:uppercase; color:#C97A6A; font-weight:500;">Вопрос 1 из 7</span>
+          <span id="q-progress-text" style="font-size:0.75rem; color:#8A7060;"></span>
+        </div>
+        <div style="height:4px; background:#F0E8D8; border-radius:4px;">
+          <div id="q-progress" style="height:4px; background:linear-gradient(90deg,#C97A6A,#D4A855); border-radius:4px; transition:width 0.4s; width:14%;"></div>
+        </div>
+      </div>
+
+      <h3 id="q-text" style="font-family:'Playfair Display',serif; font-size:1.2rem; color:#2E2018; line-height:1.45; margin-bottom:1.8rem;"></h3>
+
+      <div id="q-options" style="display:flex; flex-direction:column; gap:0.75rem;"></div>
+    </div>
+
+    <!-- Result -->
+    <div id="quiz-result" style="display:none; text-align:center;">
+      <div id="result-emoji" style="font-size:3rem; margin-bottom:1rem;"></div>
+      <h2 id="result-title" style="font-family:'Playfair Display',serif; font-size:1.6rem; color:#7A3D2A; margin-bottom:0.8rem; line-height:1.3;"></h2>
+      <p id="result-text" style="color:#8A7060; font-size:0.95rem; line-height:1.7; margin-bottom:2rem;"></p>
+      <a id="result-btn" href="https://t.me/LenaGaroza" target="_blank" style="display:inline-block; background:#C97A6A; color:#fff; padding:0.85rem 2rem; border-radius:50px; font-size:0.95rem; font-weight:500; text-decoration:none; margin-bottom:1rem;">Написать Лене в Telegram</a>
+      <br/>
+      <button onclick="closeQuiz()" style="background:none; border:none; color:#8A7060; font-size:0.85rem; cursor:pointer; text-decoration:underline; margin-top:0.5rem;">Закрыть</button>
+    </div>
+
+  </div>
+</div>
+
+<script>
+const questions = [
+  {
+    text: "Вы занимались вокалом или хотели заниматься — но ощущение «у меня не получается» так и осталось?",
+    options: ["Да, именно так", "Скорее да", "Не совсем", "Нет, я не занималась"]
+  },
+  {
+    text: "Вам хотелось бы больше свободы и творчества в работе с голосом — без строгих правил, нот и ощущения, что вас оценивают?",
+    options: ["Очень хочется", "Да, это было бы здорово", "Наверное да", "Мне комфортно со структурой"]
+  },
+  {
+    text: "Бывает ли у вас ощущение, что вы потеряли связь с собой, с телом, со своими желаниями?",
+    options: ["Часто", "Иногда", "Редко", "Нет, я хорошо себя чувствую"]
+  },
+  {
+    text: "Есть ли эмоции или чувства, которые сложно выразить словами — и они просто «застревают» внутри?",
+    options: ["Да, это про меня", "Бывает", "Иногда", "Обычно нет"]
+  },
+  {
+    text: "Вам откликается идея — петь, гудеть, импровизировать голосом без цели «спеть правильно», просто чтобы сменить состояние и выдохнуть?",
+    options: ["Да, хочу попробовать!", "Звучит интересно", "Не уверена", "Не моё"]
+  },
+  {
+    text: "Хотели бы вы оказаться в тёплом пространстве с другими женщинами, где можно поделиться чем-то своим, если захочется — без осуждения?",
+    options: ["Да, очень", "Было бы хорошо", "Может быть", "Предпочитаю индивидуально"]
+  },
+  {
+    text: "Как давно вы делали что-то исключительно для себя — не для результата, не для других, а просто потому что вам хочется?",
+    options: ["Давно не помню когда", "Несколько месяцев назад", "Недавно, но хочу чаще", "Регулярно балую себя"]
+  }
+];
+
+const scores = [[3],[2,1],[2,1],[2,1],[3,2],[3,2],[3,2,1,0]];
+
+let current = 0;
+let total = 0;
+
+function openQuiz() {
+  document.getElementById('quiz-overlay').style.display = 'flex';
+  document.body.style.overflow = 'hidden';
+}
+function closeQuiz() {
+  document.getElementById('quiz-overlay').style.display = 'none';
+  document.body.style.overflow = '';
+  // reset
+  current = 0; total = 0;
+  document.getElementById('quiz-intro').style.display = 'block';
+  document.getElementById('quiz-questions').style.display = 'none';
+  document.getElementById('quiz-result').style.display = 'none';
+}
+function startQuiz() {
+  document.getElementById('quiz-intro').style.display = 'none';
+  document.getElementById('quiz-questions').style.display = 'block';
+  showQuestion();
+}
+function showQuestion() {
+  const q = questions[current];
+  document.getElementById('q-label').textContent = `Вопрос ${current+1} из ${questions.length}`;
+  document.getElementById('q-progress').style.width = `${((current)/questions.length)*100}%`;
+  document.getElementById('q-text').textContent = q.text;
+  const opts = document.getElementById('q-options');
+  opts.innerHTML = '';
+  q.options.forEach((opt, i) => {
+    const btn = document.createElement('button');
+    btn.textContent = opt;
+    btn.style.cssText = 'width:100%;text-align:left;padding:0.85rem 1.2rem;border:1.5px solid rgba(201,122,106,0.25);border-radius:14px;background:#fff;color:#2E2018;font-family:Inter,sans-serif;font-size:0.92rem;cursor:pointer;transition:all 0.2s;line-height:1.4;';
+    btn.onmouseover = () => { btn.style.borderColor='#C97A6A'; btn.style.background='#FFF0EB'; };
+    btn.onmouseout = () => { btn.style.borderColor='rgba(201,122,106,0.25)'; btn.style.background='#fff'; };
+    btn.onclick = () => {
+      const sc = scores[current];
+      total += sc[i] !== undefined ? sc[i] : 0;
+      current++;
+      if (current < questions.length) showQuestion();
+      else showResult();
+    };
+    opts.appendChild(btn);
+  });
+}
+function showResult() {
+  document.getElementById('quiz-questions').style.display = 'none';
+  document.getElementById('quiz-result').style.display = 'block';
+  document.getElementById('q-progress').style.width = '100%';
+
+  let emoji, title, text;
+  if (total >= 16) {
+    emoji = '🌸';
+    title = 'Вокалотерапия — именно то, что вам нужно сейчас';
+    text = 'Голос давно ждёт, когда вы наконец дадите ему пространство. Вы готовы к чему-то глубже, чем обычные уроки — к встрече с собой через звук. Приходите на индивидуальную сессию или вокальный круг.';
+  } else if (total >= 10) {
+    emoji = '✨';
+    title = 'Кажется, вам откликается что-то новое';
+    text = 'Вы на пороге интересного открытия. Вокалотерапия может дать то, чего не хватает — свободу, тепло и связь с собой. Попробуйте начать с вокального круга онлайн — мягко и без давления.';
+  } else {
+    emoji = '🎵';
+    title = 'Возможно, вам просто интересно попробовать';
+    text = 'И это уже отличная причина! Вокальный круг — это не про "надо", а про удовольствие и любопытство. Загляните хотя бы на одну встречу — послушайте себя.';
+  }
+
+  document.getElementById('result-emoji').textContent = emoji;
+  document.getElementById('result-title').textContent = title;
+  document.getElementById('result-text').textContent = text;
+}
+
+// Close on overlay click
+document.getElementById('quiz-overlay').addEventListener('click', function(e) {
+  if (e.target === this) closeQuiz();
+});
+</script>
+
+</body>
+</html>
